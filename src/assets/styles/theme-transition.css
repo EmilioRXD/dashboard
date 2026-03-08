@@ -1,0 +1,25 @@
+/* ═════════════════════════════════════════════
+   TRANSICIÓN DE TEMA QUIRÚRGICA (MEJORADA)
+   ═════════════════════════════════════════════ */
+
+/* Animamos propiedades de color sin romper el movimiento (transform) */
+.v-application,
+.v-main,
+.v-navigation-drawer,
+.v-app-bar,
+.v-card,
+.v-list {
+  transition-property: background-color, border-color, box-shadow, color !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: ease !important;
+}
+
+/* 2. El texto cambia de forma suave */
+.v-application * {
+  transition: color 0.2s ease;
+}
+
+/* 3. Evitar que la transición ocurra durante la carga inicial del sitio */
+.no-transition * {
+  transition: none !important;
+}
