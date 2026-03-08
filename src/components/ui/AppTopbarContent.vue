@@ -86,8 +86,26 @@ const isDark = computed(() => theme.global.current.value.dark)
 
 function toggleTheme() {
   const newTheme = isDark.value ? 'lightTheme' : 'darkTheme'
-  theme.global.name.value = newTheme
-  localStorage.setItem('user_theme', newTheme)
+  
+  // ══ VIEW TRANSITIONS API (PREMIUM) ══
+  if (!document.startViewTransition) {
+    theme.global.name.value = newTheme
+    localStorage.setItem('user_theme', newTheme)
+    return
+  }
+
+  // Activar la anulación de transiciones locales durante el fundido maestro
+  document.documentElement.classList.add('theme-switching')
+
+  const transition = document.startViewTransition(() => {
+    theme.global.name.value = newTheme
+    localStorage.setItem('user_theme', newTheme)
+  })
+
+  // Quitar la clase una vez se ha tomado la "malla" del nuevo tema
+  transition.finished.finally(() => {
+    document.documentElement.classList.remove('theme-switching')
+  })
 }
 
 onMounted(() => {

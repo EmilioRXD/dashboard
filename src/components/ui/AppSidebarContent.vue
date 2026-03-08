@@ -93,8 +93,20 @@ async function handleLogout() {
 .brand-name { font-size: 15px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); font-family: 'Inter', sans-serif; }
 .brand-role { font-size: 11px; font-weight: 500; color: rgb(var(--v-theme-primary)); letter-spacing: 0.08em; text-transform: uppercase; }
 
-.nav-item { font-family: 'Inter', sans-serif; font-size: 13.5px !important; font-weight: 500; color: rgba(var(--v-theme-on-surface), 0.65); transition: background-color 0.2s ease, color 0.2s ease; }
-.item-animate { opacity: 0; animation: slideInStagger 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: calc(var(--delay) * 0.05s + 0.1s); animation-fill-mode: both; }
+.nav-item { 
+  font-family: 'Inter', sans-serif; 
+  font-size: 13.5px !important; 
+  font-weight: 500; 
+  color: rgba(var(--v-theme-on-surface), 0.65); 
+  /* Reducimos redundancia, la global se encarga de colores */
+}
+
+.item-animate { 
+  opacity: 0; 
+  animation: slideInStagger 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; 
+  animation-delay: calc(var(--delay) * 0.05s + 0.1s); 
+  animation-fill-mode: both; 
+}
 
 @keyframes slideInStagger { 
   0% { opacity: 0; transform: translateX(-18px); filter: blur(2px); }

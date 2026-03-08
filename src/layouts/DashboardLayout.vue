@@ -71,23 +71,6 @@ watch(() => router.currentRoute.value.path, () => {
 </script>
 
 <style scoped>
-/* ═════════════════════════════════════════════
-   SINCRONIZACIÓN DE LAYOUT MAESTRA
-   ═════════════════════════════════════════════ */
-
-.app-sidebar,
-.app-topbar,
-.dashboard-main {
-  /* Usamos una curva de transición más sedosa y profesional */
-  transition: 
-    width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    left 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    padding-left 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    padding-right 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
 .dashboard-layout {
   height: 100vh;
   overflow: hidden;
@@ -125,11 +108,21 @@ watch(() => router.currentRoute.value.path, () => {
   .page-content { padding: 16px; }
 }
 
-/* Transiciones de página */
+/* ══ TRANSICIÓN DE PÁGINAS (PREMIUM FADE) ══ */
 .page-fade-enter-active,
-.page-fade-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
-.page-fade-enter-from { opacity: 0; transform: translateY(8px); }
-.page-fade-leave-to { opacity: 0; transform: translateY(-8px); }
+.page-fade-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(12px); /* Deslizamiento vertical ligero al entrar */
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-12px); /* Deslizamiento vertical ligero al salir */
+}
 
 /* Scrollbar */
 .dashboard-main::-webkit-scrollbar { width: 6px; }

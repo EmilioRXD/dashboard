@@ -174,14 +174,40 @@ function getStatusColor(status: string): string {
 .page-subtitle { font-size: 14px; }
 
 .kpi-card {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgb(var(--v-theme-surface));
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08) !important;
+  background: rgb(var(--v-theme-surface)) !important;
+  transition: 
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+    box-shadow 0.35s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
 }
+
 .kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(var(--v-theme-primary), 0.4) !important;
 }
+
+/* Efecto de brillo de fondo al hover */
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(400px circle at center, rgba(var(--v-theme-primary), 0.1), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.kpi-card:hover::after {
+  opacity: 1;
+}
+
 .kpi-icon-wrap {
   width: 44px;
   height: 44px;
@@ -189,20 +215,41 @@ function getStatusColor(status: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* ════════════════════════════════════════
+     ROTACIÓN SEDOSA (LIQUID FEEL)
+     ════════════════════════════════════════ */
+  transition: 
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
+    background-color 0.4s ease;
+  will-change: transform;
 }
+
+.kpi-card:hover .kpi-icon-wrap {
+  transform: rotate(-15deg) scale(1.15);
+}
+
 .kpi-value {
   font-family: 'Inter', sans-serif;
   font-size: 28px;
   font-weight: 800;
   line-height: 1;
   margin-bottom: 4px;
+  transition: color 0.3s ease;
 }
+
 .kpi-label { font-size: 12.5px; font-weight: 500; }
 
 .section-card {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08) !important;
+  background: rgb(var(--v-theme-surface)) !important;
+  transition: all 0.3s ease !important;
 }
+
+.section-card:hover {
+  border-color: rgba(var(--v-theme-primary), 0.2) !important;
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1) !important;
+}
+
 .section-title {
   font-family: 'Inter', sans-serif;
   font-size: 15px;

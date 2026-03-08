@@ -1,25 +1,42 @@
 /* ═════════════════════════════════════════════
-   TRANSICIÓN DE TEMA QUIRÚRGICA (MEJORADA)
+   ESTRATEGIA: VIEW TRANSITIONS + HOVERS SUAVES
    ═════════════════════════════════════════════ */
 
-/* Animamos propiedades de color sin romper el movimiento (transform) */
-.v-application,
-.v-main,
-.v-navigation-drawer,
-.v-app-bar,
+/* 1. View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. Sincronización de Layout y Movimiento */
+.page-fade-enter-active,
+.page-fade-leave-active,
+.app-sidebar,
+.app-topbar,
+.dashboard-main {
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 3. Transiciones generales de UI (Sin !important para permitir hovers) */
 .v-card,
-.v-list {
-  transition-property: background-color, border-color, box-shadow, color !important;
-  transition-duration: 0.3s !important;
-  transition-timing-function: ease !important;
+.v-btn,
+.v-list-item,
+.v-chip {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
 }
 
-/* 2. El texto cambia de forma suave */
-.v-application * {
-  transition: color 0.2s ease;
-}
-
-/* 3. Evitar que la transición ocurra durante la carga inicial del sitio */
-.no-transition * {
+/* 4. Clase especial para el momento del switch de tema */
+/* Esto lo activaremos por JS brevemente para evitar parpadeos */
+.theme-switching * {
   transition: none !important;
 }
