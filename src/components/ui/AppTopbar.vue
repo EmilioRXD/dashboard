@@ -1,12 +1,7 @@
 <template>
   <v-app-bar color="topbar" elevation="0" class="app-topbar" border="b">
     <!-- Botón colapsar sidebar -->
-    <v-btn
-      :icon="true"
-      variant="text"
-      class="ml-1"
-      @click="emit('toggleSidebar')"
-    >
+    <v-btn :icon="true" variant="text" class="ml-1" @click="emit('toggleSidebar')">
       <v-icon>mdi-menu</v-icon>
     </v-btn>
 
@@ -16,25 +11,21 @@
         <v-icon size="14" color="medium-emphasis">mdi-chevron-right</v-icon>
       </template>
       <template #item="{ item }">
-        <v-breadcrumbs-item
-          :title="item.title"
-          :disabled="item.disabled"
-          class="breadcrumb-item"
-        />
+        <v-breadcrumbs-item :title="item.title" :disabled="item.disabled" class="breadcrumb-item" />
       </template>
     </v-breadcrumbs>
 
     <v-spacer />
 
     <!-- Notificaciones -->
-    <v-btn :icon="true" variant="text" class="mr-1" id="topbar-notifications">
+    <v-btn id="topbar-notifications" :icon="true" variant="text" class="mr-1">
       <v-badge color="error" content="3" floating>
         <v-icon>mdi-bell-outline</v-icon>
       </v-badge>
     </v-btn>
 
     <!-- Tema -->
-    <v-btn :icon="true" variant="text" class="mr-1" id="topbar-theme-toggle" @click="toggleTheme">
+    <v-btn id="topbar-theme-toggle" :icon="true" variant="text" class="mr-1" @click="toggleTheme">
       <v-icon>{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
     </v-btn>
 
@@ -42,11 +33,7 @@
     <v-menu id="topbar-user-menu" min-width="220" rounded="xl" offset="8">
       <template #activator="{ props }">
         <v-btn variant="text" v-bind="props" class="mx-2 user-menu-btn" rounded="xl">
-          <v-avatar
-            v-if="authStore.userAvatar"
-            :image="authStore.userAvatar"
-            size="34"
-          />
+          <v-avatar v-if="authStore.userAvatar" :image="authStore.userAvatar" size="34" />
           <v-avatar v-else color="primary" size="34" class="initials-avatar">
             <span class="text-caption font-weight-bold">{{ authStore.userInitials }}</span>
           </v-avatar>
@@ -97,32 +84,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useTheme } from 'vuetify'
 import { useAuthStore } from '@/stores/authStore'
+import { useAppConfig } from '@/composables/useAppConfig'
 
 const emit = defineEmits<{ (e: 'toggleSidebar'): void }>()
 
 const route = useRoute()
 const router = useRouter()
-const theme = useTheme()
 const authStore = useAuthStore()
-
-const isDark = computed(() => theme.global.current.value.dark)
-
-function toggleTheme(): void {
-  const newTheme = isDark.value ? 'lightTheme' : 'darkTheme'
-  theme.global.name.value = newTheme
-  localStorage.setItem('user_theme', newTheme)
-}
-
-onMounted(() => {
-  const savedTheme = localStorage.getItem('user_theme')
-  if (savedTheme) {
-    theme.global.name.value = savedTheme
-  }
-})
+const { isDark, toggleTheme } = useAppConfig()
 
 const breadcrumbs = computed(() => {
   const crumbs = [{ title: 'Inicio', disabled: false }]

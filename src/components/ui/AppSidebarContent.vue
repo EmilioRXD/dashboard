@@ -86,7 +86,14 @@ async function handleLogout() {
 </script>
 
 <style scoped>
-.sidebar-brand { display: flex; align-items: center; height: 76px; padding: 0 16px; overflow: hidden; transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.sidebar-brand { 
+  display: flex; 
+  align-items: center; 
+  height: 76px; 
+  padding: 0 16px; 
+  overflow: hidden; 
+  /* Eliminamos la transición de color/padding local para evitar desincronía */
+}
 .sidebar-brand--rail { padding: 0 8px; }
 .brand-icon { width: 40px; height: 40px; background: rgba(108, 99, 255, 0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(108, 99, 255, 0.2); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; margin-left: 12px; white-space: nowrap; width: 160px; }

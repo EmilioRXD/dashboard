@@ -1,9 +1,20 @@
 <template>
   <div class="dashboard-view">
     <!-- Encabezado -->
-    <div class="page-header mb-6">
-      <h1 class="page-title">Dashboard</h1>
-      <p class="page-subtitle text-medium-emphasis">Resumen general del sistema</p>
+    <div class="page-header mb-6 d-flex align-center justify-space-between">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle text-medium-emphasis">Resumen general del sistema</p>
+      </div>
+      <v-btn
+        prepend-icon="mdi-plus"
+        color="primary"
+        rounded="xl"
+        elevation="0"
+        @click="showProjectModal = true"
+      >
+        Nuevo Proyecto
+      </v-btn>
     </div>
 
     <!-- KPI Cards -->
@@ -117,16 +128,83 @@
         </v-card>
       </v-col>
     </v-row>
+
+    <!-- Modal Premium con Skill vuetify0 -->
+    <GlassDialog
+      v-model="showProjectModal"
+      title="Configuración de Nuevo Proyecto"
+      description="Define los parámetros base para la nueva sucursal o proyecto."
+      max-width="600"
+    >
+      <div class="py-4">
+        <v-row>
+          <v-col cols="12">
+            <label class="d-block text-caption font-weight-bold mb-1 opacity-70">NOMBRE DEL PROYECTO</label>
+            <v-text-field
+              placeholder="Ej. Sucursal Santa Fe"
+              variant="outlined"
+              density="compact"
+              rounded="lg"
+              hide-details
+              class="custom-field"
+            />
+          </v-col>
+          <v-col cols="6">
+            <label class="d-block text-caption font-weight-bold mb-1 opacity-70">CATEGORÍA</label>
+            <v-select
+              :items="['Restaurante', 'Bar', 'Cafetería']"
+              variant="outlined"
+              density="compact"
+              rounded="lg"
+              hide-details
+              class="custom-field"
+            />
+          </v-col>
+          <v-col cols="6">
+            <label class="d-block text-caption font-weight-bold mb-1 opacity-70">PRESUPUESTO</label>
+            <v-text-field
+              prefix="$"
+              placeholder="0.00"
+              variant="outlined"
+              density="compact"
+              rounded="lg"
+              hide-details
+              class="custom-field"
+            />
+          </v-col>
+        </v-row>
+      </div>
+
+      <template #actions>
+        <v-btn
+          variant="text"
+          rounded="xl"
+          @click="showProjectModal = false"
+        >
+          Cancelar
+        </v-btn>
+        <v-btn
+          color="primary"
+          rounded="xl"
+          elevation="0"
+          @click="showProjectModal = false"
+        >
+          Crear Proyecto
+        </v-btn>
+      </template>
+    </GlassDialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useDashboardStore } from '@/stores/empresaStore'
 import { ORDER_STATUS_COLORS } from '@/core/config'
 import type { OrderStatus } from '@/core/types'
+import GlassDialog from '@/components/ui/GlassDialog.vue'
 
 const dashboardStore = useDashboardStore()
+const showProjectModal = ref(false)
 
 onMounted(() => dashboardStore.fetchStats())
 
@@ -215,12 +293,7 @@ function getStatusColor(status: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* ════════════════════════════════════════
-     ROTACIÓN SEDOSA (LIQUID FEEL)
-     ════════════════════════════════════════ */
-  transition: 
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
-    background-color 0.4s ease;
+  /* El tiempo de rotación ahora se sincroniza automáticamente del global */
   will-change: transform;
 }
 
@@ -234,7 +307,7 @@ function getStatusColor(status: string): string {
   font-weight: 800;
   line-height: 1;
   margin-bottom: 4px;
-  transition: color 0.3s ease;
+  /* El color ahora se sincroniza del global */
 }
 
 .kpi-label { font-size: 12.5px; font-weight: 500; }
@@ -242,7 +315,7 @@ function getStatusColor(status: string): string {
 .section-card {
   border: 1px solid rgba(var(--v-theme-on-surface), 0.08) !important;
   background: rgb(var(--v-theme-surface)) !important;
-  transition: all 0.3s ease !important;
+  /* El fondo ahora se sincroniza del global */
 }
 
 .section-card:hover {
